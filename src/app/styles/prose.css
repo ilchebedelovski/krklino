@@ -1,0 +1,11 @@
+.prose-copy {
+  max-width: 68ch;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.prose-copy h1,
+.prose-copy h2,
+.prose-copy h3 {
+  color: var(--text-strong);
+}
