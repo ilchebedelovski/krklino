@@ -6,18 +6,21 @@ export function RootLayout() {
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
-        Preskokni do glavnata sodrzina
+        Прескокни до главната содржина
       </a>
 
       <header className="shell-header">
-        <div>
-          <p className="eyebrow">{siteConfig.tagline}</p>
-          <p className="brand-mark">{siteConfig.name}</p>
+        <div className="brand-lockup">
+          <span className="brand-symbol" aria-hidden="true">К</span>
+          <div>
+            <p className="brand-mark">{siteConfig.name}</p>
+            <p className="brand-tagline">{siteConfig.tagline}</p>
+          </div>
         </div>
-        <nav aria-label="Primarna navigacija" className="shell-nav">
-          <NavLink to="/">Pregled</NavLink>
-          <span aria-disabled="true">Temi наскоро</span>
-          <span aria-disabled="true">Prebaruvanje наскоро</span>
+        <nav aria-label="Примарна навигација" className="shell-nav">
+          <NavLink to="/">Преглед</NavLink>
+          <NavLink to="/temi">Теми</NavLink>
+          <NavLink to="/prebaruvanje">Пребарување</NavLink>
         </nav>
       </header>
 
@@ -27,8 +30,7 @@ export function RootLayout() {
 
       <footer className="shell-footer">
         <p>
-          Pocetna konfiguracija za staticka React aplikacija so sodrzina vodena od
-          repozitorium.
+          Статичка React апликација со содржина водена од репозиториум.
         </p>
       </footer>
     </div>

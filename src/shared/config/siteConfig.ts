@@ -1,8 +1,8 @@
 export const siteConfig = {
-  name: 'krklino',
-  defaultTitle: 'Krklino',
+  name: 'Крклино',
+  defaultTitle: 'Крклино',
   language: 'mk',
   locale: 'mk-MK',
   direction: 'ltr',
-  tagline: 'Javna evidencija za lokalni napredok',
+  tagline: 'Јавна евиденција за локален напредок',
 } as const

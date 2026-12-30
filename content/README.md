@@ -1,3 +1,17 @@
-# Content source
+# Авторски содржини
 
-Markdown source content will live here. This folder is reserved for human-authored files and must stay separate from runtime UI code.
+Нови граѓански објави се додаваат во `content/articles/`.
+Користете ја `content/article-template.md` како почетна точка.
+
+## Задолжителни полиња
+
+- `title`: наслов на објавата
+- `slug`: единствен kebab-case идентификатор
+- `summary`: краток опис
+- `topic`: јасна тема на македонски
+- `publishedAt`: ISO 8601 датум и време
+- `status`: `draft` или `published`
+- `featuredImage`: патека до слика или `null`
+- `tags`: список на ознаки
+
+Непотполна или невалидна објава нема да помине низ CI проверката.

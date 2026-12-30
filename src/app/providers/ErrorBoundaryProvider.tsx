@@ -23,13 +23,12 @@ class ErrorBoundary extends Component<PropsWithChildren, ErrorBoundaryState> {
       return (
         <main className="shell-main">
           <section className="surface-card space-y-3" aria-labelledby="error-title">
-            <p className="eyebrow">Privremena greska</p>
+            <p className="eyebrow">Привремена грешка</p>
             <h1 id="error-title" className="page-title">
-              Se pojavi neocekuvana greska.
+              Се појави неочекувана грешка.
             </h1>
             <p className="lead">
-              Obidete se povtorno podocna. Osnovata na aplikacijata ima vklucen
-              zastiten prikaz za vakvi situacii.
+              Обидете се повторно подоцна. Апликацијата има заштитен приказ за вакви ситуации.
             </p>
           </section>
         </main>

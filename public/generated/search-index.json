@@ -1,0 +1,20 @@
+[
+  {
+    "type": "article",
+    "title": "Почеток на јавна евиденција",
+    "summary": "Платформата објавува структурирани граѓански информации за транспарентност и проверлив напредок.",
+    "topic": "Транспарентност",
+    "slug": "pocetok-na-javna-evidencija",
+    "href": "/novosti/pocetok-na-javna-evidencija",
+    "publishedAt": "2026-05-03T09:00:00.000Z"
+  },
+  {
+    "type": "topic",
+    "title": "Транспарентност",
+    "summary": "Јавни објави и евиденција за тема Транспарентност.",
+    "topic": "Транспарентност",
+    "slug": "transparentnost",
+    "href": "/temi/transparentnost",
+    "publishedAt": null
+  }
+]
