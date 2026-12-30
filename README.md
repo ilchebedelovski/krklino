@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Крклино
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Крклино** е јавно, статичко и осветлено информациско место за локални активности и напредок во Општина Битола.
+Апликацијата ги претставува објавите, темите, метриките и структурираното пребарување на македонски јазик,
+со јасна навигација за граѓани и лесен репозиториумски процес за објавување содржина.
 
-Currently, two official plugins are available:
+## За Општина Битола
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Крклино спаѓа во јавниот дигитален екосистем на [Општина Битола](https://www.bitola.gov.mk/).
+Битола е град со богато културно наследство и е опишана како центар на напредокот.
+Преку официјалната општинска страна граѓаните можат да најдат информации за услуги, постапки,
+барања, Советот на општината, јавни набавки, буџет, животна средина, култура, спорт и тековни проекти.
 
-## React Compiler
+Ова репо е независна јавна визуелизација во проектот Крклино. За официјални одлуки,
+документи, услуги и новости треба да се користи [www.bitola.gov.mk](https://www.bitola.gov.mk/).
+Изворната општинска информација во README-то е краток јавен опис преземен од официјалната
+почетна страна на Општина Битола.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технички пристап
 
-## Expanding the ESLint configuration
+- React 19 и TypeScript
+- Vite за статички build
+- React Router за јавни страници
+- Статички JSON артефакти без backend база на податоци
+- Македонски јазик со кирилно писмо
+- Адаптивен интерфејс за телефон, таблет и десктоп
+- Playwright проверка на основните UI текови и breakpoints
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Структура
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- `content/` — авторски Markdown содржини
+- `generated/` — нормализирани JSON артефакти за развој
+- `public/generated/` — статички артефакти достапни во public build
+- `src/app/` — routing, layout и top-level providers
+- `src/content/` — typed loaders, adapters и schemas
+- `src/features/` — функционални UI модули
+- `src/shared/` — shared config, types и utilities
+- `e2e/` — Playwright desktop и mobile тестови
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Локално користење
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+За проверка и build:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run validate:content
+npm test
+npm run lint
+npm run build
+npm run test:e2e
 ```
+
+Production build се создава во `dist/` и е погоден за статичко хостирање како GCP bucket/CDN.
