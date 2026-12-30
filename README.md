@@ -55,3 +55,15 @@ npm run test:e2e
 ```
 
 Production build се создава во `dist/` и е погоден за статичко хостирање како GCP bucket/CDN.
+
+## GitHub Pages
+
+Страницата е подготвена за бесплатно хостирање преку GitHub Pages.
+Push или merge на `main` гранката автоматски ја валидира и објавува апликацијата.
+
+Апликацијата е конфигурирана за сопствениот домен:
+`https://krklino.mk/`
+
+За активирање се потребни и поставките во GitHub Pages и DNS-записите кај давателот на доменот.
+Инструкциите се во
+[`docs/GITHUB_PAGES_AND_DOMAIN.md`](docs/GITHUB_PAGES_AND_DOMAIN.md).

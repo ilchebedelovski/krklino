@@ -33,3 +33,23 @@ test('primary routes and navigation are usable', async ({ page }) => {
   await expect(page).toHaveURL(/\/prebaruvanje$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Пребарај')
 })
+
+test('Pages fallback preserves a deep link, search query, and fragment', async ({ page }) => {
+  const fallback = await page.request.get('/404.html')
+  expect(fallback.ok()).toBe(true)
+  await page.route('**/prebaruvanje?**', async (route) => {
+    await route.fulfill({
+      status: 404,
+      contentType: 'text/html',
+      body: await fallback.text(),
+    })
+  }, { times: 1 })
+
+  await page.goto('/prebaruvanje?q=напредок#search-title')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Пребарај')
+  await expect(page.getByLabel('Пребарај по тема, наслов или содржина')).toHaveValue('напредок')
+  const url = new URL(page.url())
+  expect(url.pathname).toBe('/prebaruvanje')
+  expect(url.searchParams.get('q')).toBe('напредок')
+  expect(url.hash).toBe('#search-title')
+})

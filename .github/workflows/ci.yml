@@ -1,4 +1,4 @@
-name: Validate and deploy
+name: Validate and deploy to GitHub Pages
 
 on:
   push:
@@ -22,28 +22,24 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - uses: actions/upload-artifact@v4
+        env:
+          BASE_PATH: /
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: static-site
           path: dist
-          if-no-files-found: error
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
-    environment: production
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       contents: read
+      pages: write
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: static-site
-          path: dist
-      - uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
-          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-      - uses: google-github-actions/setup-gcloud@v2
-      - run: gcloud storage rsync --recursive --delete-unmatched-destination-objects dist gs://${{ secrets.GCP_STATIC_BUCKET }}
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

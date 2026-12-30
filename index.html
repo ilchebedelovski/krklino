@@ -7,6 +7,13 @@
     <title>Крклино</title>
   </head>
   <body>
+    <script>
+      const params = new URLSearchParams(window.location.search)
+      const route = params.get('route')
+      if (route && route.startsWith('/') && !route.startsWith('//')) {
+        window.history.replaceState(null, '', route)
+      }
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
